@@ -56,7 +56,7 @@ src/
 public/
   cv/                          Deployed CV PDFs (served at ./cv/...)
   assets/art/                  Omen, Icebox and Ascent artwork (WebP)
-  assets/projects/             APEX RL screenshot, Amerli store screens, GrowPath/BSC marks
+  assets/projects/             APEX RL screenshot, Amerli store screens, GrowPath/BSC marks, BrainerX course previews
   favicon.svg, og-image.jpg, robots.txt
 tests/portfolio.spec.ts        End-to-end, interaction, reduced-motion, RL and axe checks
 archive/ami_redline_portfolio.html   Archived single-file predecessor (not built or served)
@@ -69,7 +69,7 @@ Root `Amour_Mohamed_Islam_CV.pdf` and `Amour_Mohamed_Islam_CV_Flutter.pdf` are s
 
 - **Hero** with animated title words, parallax Omen/Icebox art, an Omen agent quote label, live availability and location meta.
 - **Profile** (cream editorial band) with positioning statement, background and current focus.
-- **Capabilities** — five vertical tabs (Mobile Engineering, Architecture & State, Backend & Data, Applied AI, Delivery & Mentoring) with keyboard support (`ArrowUp/Down`, `Home/End`).
+- **Capabilities** — five vertical tabs (Mobile Engineering, Architecture & State, Backend & Data, Applied AI, Delivery & Mentoring) with keyboard support (`ArrowUp/Down`, `Home/End`). Mobile Engineering includes the Algérie Télécom Boumerdes smart-support app; Delivery & Mentoring links to BrainerX, six course-slide previews and all eight public BrainerX course repositories.
 - **Selected Work** — nine project cards with category filters (All, Published, R&D, Team, Academic, Product) and a native `<dialog>` detail view with prev/next wrapping, Escape/backdrop close, focus trapping and focus restoration.
 - **Applied AI** — two deep dives:
   - **Walsey**: four-stage speech pipeline tabs, a verified-status note and a build summary covering what is implemented versus what is not hardware-validated.

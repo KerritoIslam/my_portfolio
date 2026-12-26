@@ -15,6 +15,7 @@ This is a personal, non-commercial portfolio. It is not affiliated with, sponsor
 - **APEX RL** — `public/assets/projects/apex-rl.webp` is a screenshot from the owner's `apex-rl-racing-simulator` repository, used in the project dialog.
 - **GrowPath** — `public/assets/projects/logos/growpath.svg` app icon comes from the owner's `growPath` repository.
 - **BSC App** — `public/assets/projects/logos/bsc.webp` app icon comes from the owner's `bsc_app` repository.
+- **BrainerX course previews** — `public/assets/projects/brainerx/*.webp` are rendered from course slide PDFs in the owner's public course repositories (`Dart_Fundamentals`, `Object-Oriented_Programming_in_Dart`, `flutter_devtools_test`, `Flutter-Navigation`, `MVVM-BLoC-Architecture-in-flutter`, `Flutter-API-Integration`). BrainerX is linked at https://www.brainerx.com.
 - **APEX RL Canvas visualization** — `src/modules/rlLab.ts` is a lightweight, original browser recreation of the racing loop from the owner's Python simulator. It is not the Python implementation and is labelled as a web visualization.
 
 ## Fonts

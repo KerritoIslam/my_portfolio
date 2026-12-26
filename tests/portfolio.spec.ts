@@ -167,7 +167,24 @@ test.describe('portfolio', () => {
     const deliveryTab = page.locator('#cap-tab-delivery');
     await expect(deliveryTab).toBeFocused();
     await expect(deliveryTab).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#cap-panel-delivery')).toBeVisible();
+    const deliveryPanel = page.locator('#cap-panel-delivery');
+    await expect(deliveryPanel).toBeVisible();
+
+    await deliveryTab.click();
+    await expect(deliveryPanel).toBeVisible();
+    await expect(deliveryPanel.locator('.btn[href="https://www.brainerx.com"]')).toBeVisible();
+    await expect(deliveryPanel.locator('.course-card')).toHaveCount(6);
+    await expect(deliveryPanel.locator('.course-card[href="https://github.com/KerritoIslam/Dart_Fundamentals"]')).toBeVisible();
+    await expect(deliveryPanel.locator('a[href="https://github.com/KerritoIslam/flutter_static"]')).toBeVisible();
+    await expect(deliveryPanel.locator('a[href="https://github.com/KerritoIslam/Flutter-Dynamic-UI"]')).toBeVisible();
+    await deliveryPanel.locator('.course-grid').scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () =>
+        deliveryPanel
+          .locator('.course-card img')
+          .evaluateAll((images) => images.every((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)),
+      )
+      .toBe(true);
 
     await page.keyboard.press('Home');
     await expect(page.locator('#cap-tab-mobile')).toBeFocused();
