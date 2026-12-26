@@ -1,0 +1,43 @@
+:root {
+  --ink: #0a1218;
+  --ink-deep: #060b0f;
+  --ink-2: #0f1923;
+  --char: #131e27;
+  --char-2: #1a2832;
+  --char-3: #223440;
+  --cream: #ece8e1;
+  --cream-2: #f4f1ea;
+  --cream-dim: #b9b7b1;
+  --red: #ff4655;
+  --red-2: #e03544;
+  --red-deep: #9b2330;
+  --red-ink: #5c141c;
+  --wind: #cfe7ea;
+  --wind-soft: rgba(207, 231, 234, 0.28);
+  --muted: #8b9399;
+  --muted-2: #667177;
+  --muted-light: #595d5b;
+  --line: rgba(236, 232, 225, 0.13);
+  --line-soft: rgba(236, 232, 225, 0.07);
+  --line-strong: rgba(236, 232, 225, 0.28);
+  --line-dark: rgba(15, 25, 35, 0.16);
+  --line-dark-strong: rgba(15, 25, 35, 0.32);
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --header-h: 78px;
+  --shell: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad: clamp(84px, 11vw, 150px);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-sharp: cubic-bezier(0.65, 0, 0.35, 1);
+  --z-ambient: 0;
+  --z-content: 2;
+  --z-header: 100;
+  --z-grain: 200;
+  --z-cursor-wind: 400;
+  --z-cursor: 401;
+}

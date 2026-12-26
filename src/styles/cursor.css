@@ -1,0 +1,157 @@
+/* Custom kunai cursor + wind trail. Activated only by cursor.ts on fine pointers. */
+#cursor-wind {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-cursor-wind);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.kunai {
+  --k-hi: #f4f1ea;
+  --k-mid: #9aa6ad;
+  --k-handle: #16242f;
+  --k-line: #ece8e1;
+  --k-red: #ff4655;
+  --k-edge: rgba(244, 241, 234, 0.8);
+  --k-ring: rgba(236, 232, 225, 0.55);
+  --k-glow: rgba(255, 70, 85, 0.28);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.kunai.is-light {
+  --k-hi: #111d27;
+  --k-mid: #5b6872;
+  --k-handle: #f7f4ee;
+  --k-line: #16232d;
+  --k-red: #a4212e;
+  --k-edge: rgba(15, 26, 35, 0.65);
+  --k-ring: rgba(10, 18, 24, 0.42);
+  --k-glow: rgba(164, 33, 46, 0.22);
+}
+
+body.has-custom-cursor #cursor-wind,
+body.has-custom-cursor .kunai {
+  opacity: 1;
+}
+
+body.has-custom-cursor,
+body.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.kunai-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.25s var(--ease-out), filter 0.25s ease;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.4));
+}
+
+.kunai.is-hover .kunai-svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.46)) drop-shadow(0 0 7px var(--k-glow));
+}
+
+.kunai.is-down .kunai-svg {
+  transform: scale(0.92);
+}
+
+.kunai-ring {
+  stroke: var(--k-ring);
+  opacity: 0;
+  transform-origin: 36px 36px;
+  transform: scale(0.72);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.kunai.is-hover .kunai-ring {
+  opacity: 0.85;
+  transform: scale(1);
+  animation: kunai-ring-spin 4.5s linear infinite;
+}
+
+.k-pommel {
+  fill: none;
+  stroke: var(--k-line);
+  stroke-width: 2.2;
+}
+
+.k-core {
+  fill: var(--k-red);
+}
+
+.k-handle {
+  fill: var(--k-handle);
+  stroke: var(--k-line);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.k-wrap {
+  fill: none;
+  stroke: var(--k-red);
+  stroke-width: 1.1;
+  opacity: 0.9;
+}
+
+.k-collar {
+  fill: var(--k-red);
+}
+
+.k-blade-hi {
+  fill: var(--k-hi);
+}
+
+.k-blade-lo {
+  fill: var(--k-mid);
+}
+
+.k-edge {
+  fill: none;
+  stroke: var(--k-edge);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.k-ridge {
+  fill: none;
+  stroke: var(--k-red);
+  stroke-width: 1;
+  opacity: 0.9;
+}
+
+@keyframes kunai-ring-spin {
+  to {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+.kunai.is-down .kunai-ring {
+  opacity: 0.7;
+  transform: scale(1.18);
+}
+
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  #cursor-wind,
+  .kunai {
+    display: none !important;
+  }
+
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: auto !important;
+  }
+}
