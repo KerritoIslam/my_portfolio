@@ -351,6 +351,21 @@ test.describe('portfolio', () => {
     });
     expect(windPainted).toBeGreaterThan(0);
 
+    await page.mouse.move(500, 380);
+    await page.mouse.move(1000, 380, { steps: 12 });
+    await page.waitForTimeout(120);
+    const readKunaiAngle = () =>
+      page.locator('.kunai').evaluate((el) => {
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
+        return Math.atan2(matrix.b, matrix.a);
+      });
+    const movingAngle = await readKunaiAngle();
+    await page.waitForTimeout(500);
+    const restedAngle = await readKunaiAngle();
+    expect(Math.abs(movingAngle)).toBeLessThan(0.45);
+    expect(Math.abs(restedAngle - movingAngle)).toBeLessThan(0.2);
+    expect(Math.abs(restedAngle)).toBeLessThan(0.45);
+
     const trigger = page.locator('.project-card[data-project="amerli"] .project-open');
     await trigger.scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);

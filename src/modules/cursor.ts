@@ -136,7 +136,6 @@ export function initCursor(): void {
   let isDown = false;
   let isLight = false;
   let isVisible = false;
-  let lastMoveAt = 0;
   let lastFrame = performance.now();
   let lastWindAt = 0;
 
@@ -183,7 +182,6 @@ export function initCursor(): void {
 
     targetX = event.clientX;
     targetY = event.clientY;
-    lastMoveAt = performance.now();
 
     if (!hasPosition) {
       hasPosition = true;
@@ -271,8 +269,6 @@ export function initCursor(): void {
 
       if (cursorSpeed > 30) {
         targetAngle = motionAngle;
-      } else if (now - lastMoveAt > 140) {
-        targetAngle = REST_ANGLE;
       }
 
       angle = lerpAngle(angle, targetAngle, 1 - Math.exp(-18 * dt));
